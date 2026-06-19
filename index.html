@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeXT Shopiee</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">NeXT Shopiee</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Products">
+    </div>
+
+    <div class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount">0</span>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Welcome to NeXT Shopiee</h1>
+    <p>Best Products at Best Prices</p>
+</section>
+
+<section class="filter">
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('electronics')">Electronics</button>
+    <button onclick="filterProducts('fashion')">Fashion</button>
+    <button onclick="filterProducts('shoes')">Shoes</button>
+</section>
+
+<section class="products" id="productContainer"></section>
+
+<section class="cart">
+    <h2>Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="totalPrice">0</span></h3>
+</section>
+
+<footer>
+    <p>© Designed and Developed by Ayush Singh</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
