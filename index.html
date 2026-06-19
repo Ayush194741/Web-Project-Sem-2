@@ -5,63 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NeXT Shopiee</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
-<header>
 <nav>
-<div class="logo">NeXT Shopiee</div>
+    <div class="logo">NeXT Shopiee</div>
 
-<div class="search-area">
-<input type="text" id="searchInput" placeholder="Search products...">
-<select id="categoryFilter">
-<option value="all">All Categories</option>
-<option value="electronics">Electronics</option>
-<option value="fashion">Fashion</option>
-<option value="shoes">Shoes</option>
-</select>
-</div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Products">
+    </div>
 
-<div class="cart-box">
-<button id="cartToggle">🛒 <span id="cartCount">0</span></button>
-</div>
+    <div class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount">0</span>
+    </div>
 </nav>
-</header>
 
 <section class="hero">
-<h1>NeXT Shopiee</h1>
-<p>Shop Smart. Live Better.</p>
+    <h1>Welcome to NeXT Shopiee</h1>
+    <p>Best Products at Best Prices</p>
 </section>
 
-<section class="controls">
-<select id="sortProducts">
-<option value="default">Sort Products</option>
-<option value="low-high">Price Low to High</option>
-<option value="high-low">Price High to Low</option>
-</select>
+<section class="filter">
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('electronics')">Electronics</button>
+    <button onclick="filterProducts('fashion')">Fashion</button>
+    <button onclick="filterProducts('shoes')">Shoes</button>
 </section>
 
-<section class="products" id="products"></section>
+<section class="products" id="productContainer"></section>
 
-<div class="cart-panel" id="cartPanel">
-<div class="cart-header">
-<h2>Your Cart</h2>
-<button id="closeCart">✕</button>
-</div>
-
-<div id="cartItems"></div>
-
-<div class="cart-footer">
-<h3>Total ₹<span id="totalPrice">0</span></h3>
-<button id="clearCart">Clear Cart</button>
-</div>
-</div>
+<section class="cart">
+    <h2>Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="totalPrice">0</span></h3>
+</section>
 
 <footer>
-<p>© 2026 NeXT Shopiee. All Rights Reserved.</p>
+    <p>© 2026 NeXT Shopiee</p>
 </footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>

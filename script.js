@@ -1,114 +1,92 @@
-const products = [
+const products=[
 {
 id:1,
 name:"Laptop",
 price:60000,
 category:"electronics",
-icon:"💻",
-rating:"★★★★☆"
+image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
 },
 {
 id:2,
 name:"Smartphone",
 price:25000,
 category:"electronics",
-icon:"📱",
-rating:"★★★★★"
+image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
 },
 {
 id:3,
 name:"Headphones",
 price:3000,
 category:"electronics",
-icon:"🎧",
-rating:"★★★★☆"
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
 },
 {
 id:4,
 name:"T-Shirt",
 price:800,
 category:"fashion",
-icon:"👕",
-rating:"★★★★☆"
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
 },
 {
 id:5,
 name:"Jeans",
 price:1500,
 category:"fashion",
-icon:"👖",
-rating:"★★★★★"
+image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246"
 },
 {
 id:6,
 name:"Sneakers",
 price:2500,
 category:"shoes",
-icon:"👟",
-rating:"★★★★☆"
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff"
 },
 {
 id:7,
 name:"Sports Shoes",
 price:3500,
 category:"shoes",
-icon:"🥾",
-rating:"★★★★★"
+image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519"
 },
 {
 id:8,
 name:"Watch",
 price:4500,
 category:"fashion",
-icon:"⌚",
-rating:"★★★★☆"
+image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d"
 }
 ];
 
-let cart = JSON.parse(localStorage.getItem("nextshopiee-cart")) || [];
-
-const productContainer = document.getElementById("products");
-const searchInput = document.getElementById("searchInput");
-const categoryFilter = document.getElementById("categoryFilter");
-const sortProducts = document.getElementById("sortProducts");
+let cart=[];
 
 function displayProducts(items){
+const container=document.getElementById("productContainer");
 
-productContainer.innerHTML="";
+container.innerHTML="";
 
 items.forEach(product=>{
-
-productContainer.innerHTML += `
+container.innerHTML+=`
 <div class="card">
-<div class="product-image">${product.icon}</div>
-
+<img src="${product.image}">
 <div class="card-content">
 <h3>${product.name}</h3>
-<div class="rating">${product.rating}</div>
-<div class="price">₹${product.price}</div>
-<button onclick="addToCart(${product.id})">
-Add To Cart
-</button>
+<p class="price">₹${product.price}</p>
+<button onclick="addToCart(${product.id})">Add To Cart</button>
 </div>
 </div>
 `;
-
 });
-
 }
 
 displayProducts(products);
 
 function addToCart(id){
 
-const item = products.find(product=>product.id===id);
+const item=products.find(product=>product.id===id);
 
 cart.push(item);
 
-saveCart();
-
 updateCart();
-
 }
 
 function updateCart(){
@@ -121,119 +99,46 @@ let total=0;
 
 cart.forEach((item,index)=>{
 
-total += item.price;
+total+=item.price;
 
-cartItems.innerHTML += `
+cartItems.innerHTML+=`
 <div class="cart-item">
-<div>
-<strong>${item.name}</strong>
-<br>
-₹${item.price}
-</div>
-
-<button onclick="removeItem(${index})">
-Remove
-</button>
+<span>${item.name} - ₹${item.price}</span>
+<button onclick="removeItem(${index})">Remove</button>
 </div>
 `;
-
 });
 
-document.getElementById("cartCount").textContent = cart.length;
-document.getElementById("totalPrice").textContent = total;
-
+document.getElementById("totalPrice").innerText=total;
+document.getElementById("cartCount").innerText=cart.length;
 }
 
 function removeItem(index){
 
 cart.splice(index,1);
 
-saveCart();
-
 updateCart();
-
 }
 
-function saveCart(){
+function filterProducts(category){
 
-localStorage.setItem(
-"nextshopiee-cart",
-JSON.stringify(cart)
+if(category==="all"){
+displayProducts(products);
+}
+else{
+const filtered=products.filter(product=>product.category===category);
+displayProducts(filtered);
+}
+}
+
+document.getElementById("searchInput").addEventListener("keyup",function(){
+
+const value=this.value.toLowerCase();
+
+const filtered=products.filter(product=>
+product.name.toLowerCase().includes(value)
 );
-
-}
-
-updateCart();
-
-searchInput.addEventListener("input",filterAndSearch);
-categoryFilter.addEventListener("change",filterAndSearch);
-sortProducts.addEventListener("change",filterAndSearch);
-
-function filterAndSearch(){
-
-let filtered = [...products];
-
-const search = searchInput.value.toLowerCase();
-
-const category = categoryFilter.value;
-
-if(category !== "all"){
-
-filtered = filtered.filter(
-item => item.category === category
-);
-
-}
-
-filtered = filtered.filter(
-item =>
-item.name.toLowerCase().includes(search)
-);
-
-if(sortProducts.value === "low-high"){
-
-filtered.sort((a,b)=>a.price-b.price);
-
-}
-
-if(sortProducts.value === "high-low"){
-
-filtered.sort((a,b)=>b.price-a.price);
-
-}
 
 displayProducts(filtered);
-
-}
-
-document
-.getElementById("cartToggle")
-.addEventListener("click",()=>{
-
-document
-.getElementById("cartPanel")
-.classList.add("active");
-
-});
-
-document
-.getElementById("closeCart")
-.addEventListener("click",()=>{
-
-document
-.getElementById("cartPanel")
-.classList.remove("active");
-
-});
-
-document
-.getElementById("clearCart")
-.addEventListener("click",()=>{
-
-cart=[];
-
-saveCart();
-
-updateCart();
 
 });
